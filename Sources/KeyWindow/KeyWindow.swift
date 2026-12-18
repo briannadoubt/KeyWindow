@@ -2,6 +2,16 @@
 import SwiftUI
 
 #if canImport(AppKit)
+func insetAppKitWindowFrame(_ frame: CGRect, by insets: NSEdgeInsets) -> CGRect {
+    // AppKit window coordinates increase upward.
+    CGRect(
+        x: frame.minX + insets.left,
+        y: frame.minY + insets.bottom,
+        width: max(0, frame.width - insets.left - insets.right),
+        height: max(0, frame.height - insets.top - insets.bottom)
+    )
+}
+
 public extension View {
     var safeAreaInsets: NSEdgeInsets {
         NSApplication.shared.keyWindow?.contentView?.safeAreaInsets ?? NSEdgeInsets()
@@ -12,8 +22,7 @@ public extension View {
     }
 
     var keyWindowSafeAreaFrame: CGRect {
-        let frame = keyWindowFrame.insetBy(dx: safeAreaInsets.left + safeAreaInsets.right, dy: safeAreaInsets.top + safeAreaInsets.bottom)
-        return frame
+        insetAppKitWindowFrame(keyWindowFrame, by: safeAreaInsets)
     }
 
     var keyWindowTopSafeArea: CGFloat {
