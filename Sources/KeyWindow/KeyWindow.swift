@@ -53,7 +53,7 @@ public extension View {
     }
     
     var keyWindowFrame: CGRect {
-        UIScreen.main.bounds
+        UIView.keyWindow()?.frame ?? UIScreen.main.bounds
     }
 
     var keyWindowSafeAreaFrame: CGRect {
