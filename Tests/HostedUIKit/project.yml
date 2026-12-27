@@ -1,0 +1,36 @@
+name: KeyWindowHarness
+packages:
+  KeyWindow:
+    path: ../..
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Harness:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.dispatch.keywindowharness
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - package: KeyWindow
+  HarnessTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Harness
+      - package: KeyWindow
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Harness:
+    build:
+      targets:
+        Harness: all
+        HarnessTests: [test]
+    test:
+      targets: [HarnessTests]
